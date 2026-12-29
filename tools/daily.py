@@ -10,6 +10,7 @@ from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WINDOW = 100  # 1回の目標の冊数
+SKIP = {"R7-11-1"}  # 形が違う一覧表。主催者が別に読む
 spec = importlib.util.spec_from_file_location("compare", ROOT / "tools/compare.py")
 cmp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cmp)
@@ -28,6 +29,16 @@ def slim(rows):
     return c
 
 
+def ledger_date(s):
+    """台帳の日付を直す。30430 は令和3年4月30日、210415 は2021年4月15日"""
+    t = cmp.norm(s)
+    if m := re.fullmatch(r"(\d)(\d\d)(\d\d)", t):
+        return f"{2018 + int(m[1])}-{m[2]}-{m[3]}"
+    if m := re.fullmatch(r"(2\d)(\d\d)(\d\d)", t):
+        return f"20{m[1]}-{m[2]}-{m[3]}"
+    return cmp.date(t)
+
+
 def ledger(path, books):
     no = {b["PDFのURL"].rsplit("/", 1)[-1].removesuffix(".pdf").lower(): b["番号"] for b in books}
     got = {}
@@ -35,7 +46,7 @@ def ledger(path, books):
         for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
             n = no.get(r["pdf"].strip().removesuffix(".pdf").lower())
             if n:
-                got.setdefault(n, Counter())[(cmp.norm(r["頁"]), cmp.date(r["日付"]), cmp.money(r["額"]))] += 1
+                got.setdefault(n, Counter())[(cmp.norm(r["頁"]), ledger_date(r["日付"]), cmp.money(r["額"]))] += 1
     return got
 
 
@@ -85,7 +96,7 @@ def main():
             w.writerow([no, len(by), "台帳" if no in base else "参加者どうし", same, diff, "別のAIが元のPDFを読み直す" if diff else "主催者が目で確かめる"])
     with open(out / "使えない提出.csv", "w", encoding="utf-8-sig", newline="") as f:
         csv.writer(f).writerows([("回答の行", "番号", "理由"), *bad])
-    left = [b for b in books if len(got.get(b["番号"], {})) < need(b["番号"])][:WINDOW]
+    left = [b for b in books if b["番号"] not in SKIP and len(got.get(b["番号"], {})) < need(b["番号"])][:WINDOW]
     with open(ROOT / "NOW.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["番号", "PDFのURL"])
