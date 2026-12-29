@@ -6,7 +6,7 @@
 import csv, importlib.util, io, pathlib, re, sys, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-WINDOW = 200
+WINDOW = 100  # 1回の目標の冊数
 spec = importlib.util.spec_from_file_location("compare", ROOT / "tools/compare.py")
 cmp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cmp)
