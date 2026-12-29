@@ -1,6 +1,6 @@
 # AI使いが埼玉を救う！
 
-<img src="images/boshu.jpg" alt="AI使いが埼玉を救う！ 年末年始の参加者募集" width="420">
+<img src="images/boshu.jpg" alt="エージェントAI使い求ム！ 自民党埼玉県議団の領収書1,340冊をAIで読む" width="420">
 
 **募集中です。まずは1月3日まで、一緒に読む方を募集しています。**
 
