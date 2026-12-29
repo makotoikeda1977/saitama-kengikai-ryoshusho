@@ -1,5 +1,7 @@
 # AI使いが埼玉を救う！
 
+<img src="images/boshu.jpg" alt="AI使いが埼玉を救う！ 年末年始の参加者募集" width="420">
+
 年末年始に、みんなのAIで埼玉県議会の領収書を読む企画です。
 
 **12月30日の昼12時から参加者を募集します。** 申込は、主催者のX [@adhd_work](https://x.com/adhd_work)、Instagram、FacebookのDMで受け付けます。
