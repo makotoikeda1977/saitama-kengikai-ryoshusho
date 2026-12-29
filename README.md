@@ -9,6 +9,8 @@
 - 主催：いけだ誠(さいたま市北区で政治活動をしています)
 - 元の資料：[埼玉県議会 政務活動費(令和7年度交付分)の収支報告書と領収書](https://www.pref.saitama.lg.jp/f1603/seimukatsudouhi/r07-1seimukatsudouhi.html)
 
+**AIにくわしくない方は、[はじめての方へ](START.md)の文をAIに貼るだけで参加できます。**
+
 ## 日程
 
 | 時期 | すること |
