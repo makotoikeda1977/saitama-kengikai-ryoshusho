@@ -22,6 +22,7 @@ def date(s):
         y = 2018 + (1 if m[1] == "元" else int(m[1]))
         return f"{y}-{int(m[2]):02}-{int(m[3]):02}"
     m = re.fullmatch(r"(\d{4})[年./-](\d+)[月./-](\d+)日?", t)
+    m = m or re.fullmatch(r"(20\d\d)(\d\d)(\d\d)", t)
     return f"{m[1]}-{int(m[2]):02}-{int(m[3]):02}" if m else t
 
 
